@@ -58,9 +58,11 @@ BTU Graph compiles public evidence into source-reviewed entity records and edito
 - [Company directory](https://btugraph.com/companies/)
 - [Corrections](https://btugraph.com/corrections/)
 
-## Releases and updates
+## Releases, archiving, and citation
 
 Git tags and GitHub releases identify immutable editions. A scheduled workflow checks the canonical exports weekly and opens a pull request only when the source data changes. Every change must pass the same integrity checks as a local sync.
+
+Machine-readable citation and Zenodo DOI archival metadata are maintained in [`CITATION.cff`](CITATION.cff) and [`.zenodo.json`](.zenodo.json). Once GitHub-to-Zenodo archiving is enabled for this repository, each published GitHub Release mints a versioned Zenodo DOI under the `CC-BY-4.0` license.
 
 To refresh a working copy from the canonical endpoints:
 
