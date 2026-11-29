@@ -1,0 +1,41 @@
+{
+  "title": "BTU Graph — Energy Company Knowledge Graph",
+  "description": "Versioned, machine-readable CC-BY-4.0 snapshots of the BTU Graph energy company knowledge graph maintained by OilPriceAPI. Connects energy companies, sectors, capabilities, commodity markets, regions, workflows, software products, market-data requirements, and operational decisions with source provenance and SHA-256 integrity manifests.",
+  "upload_type": "dataset",
+  "license": "CC-BY-4.0",
+  "access_right": "open",
+  "creators": [
+    {
+      "name": "BTU Graph, Oil Price API",
+      "affiliation": "OilPriceAPI"
+    }
+  ],
+  "keywords": [
+    "energy",
+    "oil and gas",
+    "knowledge graph",
+    "commodity markets",
+    "energy companies",
+    "open data",
+    "BTU Graph",
+    "OilPriceAPI"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://btugraph.com/data/",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://www.oilpriceapi.com",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/OilpriceAPI/btugraph-data",
+      "relation": "isDerivedFrom",
+      "scheme": "url"
+    }
+  ],
+  "notes": "BTU Graph-authored directory metadata, descriptions, and editorial relationship classifications are licensed under CC-BY-4.0. Company names, trademarks, logos, and third-party source materials remain the property of their respective owners; see NOTICE.md."
+}
