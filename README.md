@@ -1,5 +1,7 @@
 # BTU Graph data
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24665042.svg)](https://doi.org/10.5281/zenodo.24665042)
+
 Versioned, machine-readable snapshots of the [BTU Graph](https://btugraph.com/) energy company knowledge graph. The dataset connects energy companies, sectors, capabilities, markets, regions, workflows, software products, market-data requirements, and operational decisions.
 
 The canonical dataset page is [btugraph.com/data](https://btugraph.com/data/). Entity URLs in the exports point to the corresponding canonical BTU Graph profiles.
@@ -62,7 +64,7 @@ BTU Graph compiles public evidence into source-reviewed entity records and edito
 
 Git tags and GitHub releases identify immutable editions. A scheduled workflow checks the canonical exports weekly and opens a pull request only when the source data changes. Every change must pass the same integrity checks as a local sync.
 
-Machine-readable citation and Zenodo DOI archival metadata are maintained in [`CITATION.cff`](CITATION.cff) and [`.zenodo.json`](.zenodo.json). Once GitHub-to-Zenodo archiving is enabled for this repository, each published GitHub Release mints a versioned Zenodo DOI under the `CC-BY-4.0` license.
+Machine-readable citation and Zenodo DOI archival metadata are maintained in [`CITATION.cff`](CITATION.cff) and [`.zenodo.json`](.zenodo.json). Every published GitHub Release mints a versioned Zenodo DOI under the `CC-BY-4.0` license; the Concept DOI [`10.5281/zenodo.24665042`](https://doi.org/10.5281/zenodo.24665042) always resolves to the latest archived edition.
 
 To refresh a working copy from the canonical endpoints:
 

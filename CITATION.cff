@@ -5,6 +5,7 @@ type: dataset
 authors:
   - name: "BTU Graph, Oil Price API"
 version: "2026-09-04"
+doi: "10.5281/zenodo.24665042"
 date-released: 2026-09-04
 url: "https://btugraph.com/data/"
 repository-code: "https://github.com/OilpriceAPI/btugraph-data"
