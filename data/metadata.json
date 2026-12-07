@@ -2,7 +2,7 @@
   "title": "BTU Graph energy company knowledge graph",
   "edition": "2026-09-04",
   "schemaVersion": 4,
-  "sourceGeneratedAt": "2026-11-29T22:34:49.430Z",
+  "sourceGeneratedAt": "2026-11-29T23:33:41.975Z",
   "publisher": {
     "name": "BTU Graph",
     "parentOrganization": "Oil Price API",
@@ -25,7 +25,7 @@
     "graph.json": {
       "source": "https://btugraph.com/graph.json",
       "bytes": 245718,
-      "sha256": "befbae5ef61307aacbbb9a06f0dd4de2949bf56f3943d431b1cc7e25ce2238f6"
+      "sha256": "c9df4099516380b48d6189229f7d8fc2c7711eb6b4dcfd7b294547e323957061"
     },
     "companies.csv": {
       "source": "https://btugraph.com/companies.csv",
