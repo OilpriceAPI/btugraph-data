@@ -78,19 +78,28 @@ for (const edge of graph.edges) {
 
 const rows = parseCsv(csvText);
 const expectedHeaders = [
-  "name", "profile_url", "official_website", "company_type", "primary_sector",
-  "sectors", "capabilities", "capability_ids", "markets", "regions",
-  "value_chain_stages", "date_published", "last_materially_updated", "last_reviewed",
-  "evidence_urls",
+  "slug", "name", "domain", "website", "btugraph_url", "primary_sector",
+  "company_type", "tagline", "markets", "regions", "value_chain_stages",
+  "capability_ids", "indexable", "sec_ticker", "hq_location", "last_reviewed",
+  "last_materially_updated",
 ];
+const profileColumn = expectedHeaders.indexOf("btugraph_url");
+const slugColumn = expectedHeaders.indexOf("slug");
+const indexableColumn = expectedHeaders.indexOf("indexable");
 assert(JSON.stringify(rows[0]) === JSON.stringify(expectedHeaders), "Unexpected companies.csv headers");
 for (const [index, row] of rows.slice(1).entries()) {
   assert(row.length === expectedHeaders.length, `CSV row ${index + 2} has ${row.length} columns`);
-  const profile = new URL(row[1]);
-  assert(profile.hostname === "btugraph.com" && profile.pathname.startsWith("/companies/"), `Invalid profile URL on CSV row ${index + 2}`);
+  const profile = new URL(row[profileColumn]);
+  assert(profile.hostname === "btugraph.com" && profile.pathname === `/companies/${row[slugColumn]}/`, `Invalid profile URL on CSV row ${index + 2}`);
+  assert(row[indexableColumn] === "true" || row[indexableColumn] === "false", `Invalid indexable flag on CSV row ${index + 2}`);
 }
 const companyNodes = graph.nodes.filter((node) => node.type === "company");
 assert(rows.length - 1 === companyNodes.length, "CSV/company node count mismatch");
+const csvSlugs = new Set(rows.slice(1).map((row) => row[slugColumn]));
+assert(csvSlugs.size === rows.length - 1, "Duplicate slug in companies.csv");
+for (const node of companyNodes) {
+  assert(csvSlugs.has(node.slug), `Company node missing from companies.csv: ${node.id}`);
+}
 
 assert(openapi.openapi === "3.1.0", "Expected OpenAPI 3.1.0");
 assert(openapi.info?.license?.url === "https://btugraph.com/data/#license", "OpenAPI license URL mismatch");
