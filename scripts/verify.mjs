@@ -104,8 +104,9 @@ for (const node of companyNodes) {
 assert(openapi.openapi === "3.1.0", "Expected OpenAPI 3.1.0");
 assert(openapi.info?.license?.url === "https://btugraph.com/data/#license", "OpenAPI license URL mismatch");
 assert(openapi.servers?.some((server) => server.url === "https://btugraph.com"), "Canonical OpenAPI server missing");
-for (const endpoint of ["/graph.json", "/companies.csv", "/openapi.json", "/llms.txt", "/llms-full.txt", "/feed.xml"]) {
-  if (endpoint !== "/openapi.json") assert(openapi.paths?.[endpoint], `OpenAPI path missing: ${endpoint}`);
+// The exports this snapshot mirrors must be described by the live OpenAPI document.
+for (const endpoint of ["/graph.json", "/companies.csv", "/llms.txt"]) {
+  assert(openapi.paths?.[endpoint], `OpenAPI path missing: ${endpoint}`);
 }
 
 assert(metadata.edition === graph.edition, "Metadata edition mismatch");

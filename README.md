@@ -8,11 +8,11 @@ The canonical dataset page is [btugraph.com/data](https://btugraph.com/data/). E
 
 ## Current snapshot
 
-- Edition: `2026-09-04`
+- Edition: `2026-12-28`
 - Schema version: `4`
-- Companies: `66`
-- Graph nodes: `286`
-- Graph relationships: `1085`
+- Companies: `908`
+- Graph nodes: `1147`
+- Graph relationships: `9749`
 - Access: no authentication required
 - Formats: JSON, CSV, and OpenAPI 3.1
 
@@ -53,7 +53,7 @@ See [`docs/DATA_DICTIONARY.md`](docs/DATA_DICTIONARY.md) for the model and [`doc
 
 ## Provenance and editorial method
 
-BTU Graph compiles public evidence into source-reviewed entity records and editorial relationship classifications. Company nodes include the public sources used during review. A `lastReviewed` date means the cited evidence was checked on that date; it is not a real-time status guarantee.
+BTU Graph compiles public evidence into source-reviewed entity records and editorial relationship classifications. Company nodes include the public sources used during review. From the 2026-12-28 edition the directory holds two kinds of company record: a core set researched by an editor, and a larger set compiled with machine assistance from each company's own public website. A machine-assisted record says so in its profile overview and cites the company website as its source. A `lastReviewed` date means the cited evidence was checked on that date; it is not a real-time status guarantee.
 
 - [Methodology](https://btugraph.com/methodology/)
 - [Canonical data page](https://btugraph.com/data/)
