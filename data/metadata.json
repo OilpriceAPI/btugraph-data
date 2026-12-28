@@ -2,7 +2,7 @@
   "title": "BTU Graph energy company knowledge graph",
   "edition": "2026-12-28",
   "schemaVersion": 4,
-  "sourceGeneratedAt": "2026-12-28T11:52:45.008Z",
+  "sourceGeneratedAt": "2026-12-28T13:21:24.743Z",
   "publisher": {
     "name": "BTU Graph",
     "operator": "Metiri Labs LLC",
@@ -26,7 +26,7 @@
     "graph.json": {
       "source": "https://btugraph.com/graph.json",
       "bytes": 1958561,
-      "sha256": "5de2ab25dab9522ac65974fb9797ed414043fc8138934434637e640f8a128ad4"
+      "sha256": "8e1ef72bb2e4b08921d04b22beb29b1199a2b30b05ac1a836f858d88af45c7ab"
     },
     "companies.csv": {
       "source": "https://btugraph.com/companies.csv",
