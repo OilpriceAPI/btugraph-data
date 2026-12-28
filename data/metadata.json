@@ -1,10 +1,11 @@
 {
   "title": "BTU Graph energy company knowledge graph",
-  "edition": "2026-09-04",
+  "edition": "2026-12-28",
   "schemaVersion": 4,
-  "sourceGeneratedAt": "2026-11-29T22:34:49.430Z",
+  "sourceGeneratedAt": "2026-12-28T11:52:45.008Z",
   "publisher": {
     "name": "BTU Graph",
+    "operator": "Metiri Labs LLC",
     "parentOrganization": "Oil Price API",
     "url": "https://btugraph.com"
   },
@@ -16,26 +17,26 @@
   "canonicalDataset": "https://btugraph.com/data/",
   "repository": "https://github.com/OilpriceAPI/btugraph-data",
   "counts": {
-    "companies": 66,
-    "nodes": 286,
-    "edges": 1085,
-    "apiPaths": 5
+    "companies": 908,
+    "nodes": 1147,
+    "edges": 9749,
+    "apiPaths": 16
   },
   "files": {
     "graph.json": {
       "source": "https://btugraph.com/graph.json",
-      "bytes": 245718,
-      "sha256": "befbae5ef61307aacbbb9a06f0dd4de2949bf56f3943d431b1cc7e25ce2238f6"
+      "bytes": 1958561,
+      "sha256": "5de2ab25dab9522ac65974fb9797ed414043fc8138934434637e640f8a128ad4"
     },
     "companies.csv": {
       "source": "https://btugraph.com/companies.csv",
-      "bytes": 47946,
-      "sha256": "ea4a4cf08bf9c87435b7618d565cec892fd5160b0203e2071ae654490d46a5f7"
+      "bytes": 398980,
+      "sha256": "eb1e7fe497056fb3705931197c9670f9049cfaaf9303008b300ea0200bcbeaec"
     },
     "openapi.json": {
       "source": "https://btugraph.com/openapi.json",
-      "bytes": 3991,
-      "sha256": "e905c726bf9eb028cbe4a99fcad672c81a0f1a10d726e83d826a699356036731"
+      "bytes": 11296,
+      "sha256": "6256f719b0d32e0d1feb3d0911f58f2ec610ff90e5b901873b02b241337f4ed1"
     }
   }
 }

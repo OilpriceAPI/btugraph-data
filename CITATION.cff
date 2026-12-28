@@ -4,9 +4,9 @@ title: "BTU Graph energy company knowledge graph"
 type: dataset
 authors:
   - name: "BTU Graph, Oil Price API"
-version: "2026-09-04"
+version: "2026-12-28"
 doi: "10.5281/zenodo.24665042"
-date-released: 2026-09-04
+date-released: 2026-12-28
 url: "https://btugraph.com/data/"
 repository-code: "https://github.com/OilpriceAPI/btugraph-data"
 license: CC-BY-4.0

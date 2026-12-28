@@ -1,1 +1,433 @@
-{"openapi":"3.1.0","info":{"title":"BTU Graph public data","version":"2.0.0","description":"Read-only, unauthenticated exports for the evidence-backed BTU Graph energy company directory.","contact":{"email":"support@oilpriceapi.com"},"license":{"name":"CC BY 4.0 (BTU Graph-authored metadata)","url":"https://btugraph.com/data/#license"}},"servers":[{"url":"https://btugraph.com"}],"externalDocs":{"description":"Dataset guide, provenance, and license scope","url":"https://btugraph.com/data/"},"x-page-content-negotiation":{"requestHeader":"Accept: text/markdown","responseMediaType":"text/markdown; charset=utf-8","appliesTo":"Every canonical HTML page","documentation":"https://btugraph.com/data/#agent-markdown"},"paths":{"/graph.json":{"get":{"operationId":"getEnergyCompanyGraph","summary":"Download the typed public directory graph","responses":{"200":{"description":"Graph nodes, relationships, provenance, and disclosure","content":{"application/json":{"schema":{"$ref":"#/components/schemas/GraphResponse"}}}}}}},"/companies.csv":{"get":{"operationId":"downloadCompaniesCsv","summary":"Download normalized public company records","responses":{"200":{"description":"UTF-8 CSV company export","content":{"text/csv":{"schema":{"type":"string"}}}}}}},"/feed.xml":{"get":{"operationId":"getDirectoryUpdates","summary":"Read the directory update feed","responses":{"200":{"description":"RSS 2.0 update feed","content":{"application/rss+xml":{"schema":{"type":"string"}}}}}}},"/llms.txt":{"get":{"operationId":"getAgentDirectoryGuide","summary":"Read the concise agent-oriented directory guide","responses":{"200":{"description":"Plain-text navigation and citation guidance","content":{"text/plain":{"schema":{"type":"string"}}}}}}},"/llms-full.txt":{"get":{"operationId":"getExpandedAgentContext","summary":"Read expanded company context and evidence links","responses":{"200":{"description":"Expanded plain-text directory context","content":{"text/plain":{"schema":{"type":"string"}}}}}}}},"components":{"schemas":{"Source":{"type":"object","required":["sourceTitle","url","accessed"],"properties":{"sourceTitle":{"type":"string"},"url":{"type":"string","format":"uri"},"accessed":{"type":"string","format":"date"}},"additionalProperties":false},"GraphNode":{"type":"object","required":["id","type","name"],"properties":{"id":{"type":"string","description":"Stable namespaced identifier in the form type:slug."},"type":{"type":"string","enum":["company","sector","capability","market","region","value_chain_stage","category","workflow","decision","market_data_requirement","software_product"]},"slug":{"type":"string"},"name":{"type":"string"},"url":{"type":"string","format":"uri"},"datePublished":{"type":"string","format":"date"},"lastMateriallyUpdated":{"type":"string","format":"date"},"lastReviewed":{"type":"string","format":"date"},"sources":{"type":"array","items":{"$ref":"#/components/schemas/Source"}}},"additionalProperties":true},"GraphEdge":{"type":"object","required":["from","to","relationship"],"properties":{"from":{"type":"string"},"to":{"type":"string"},"relationship":{"type":"string"}},"additionalProperties":false},"GraphResponse":{"type":"object","required":["schemaVersion","edition","generatedAt","license","publisher","provenance","dataDictionary","nodes","edges"],"properties":{"schemaVersion":{"type":"integer","const":4},"edition":{"type":"string","format":"date"},"generatedAt":{"type":"string","format":"date-time"},"generatedFrom":{"type":"string"},"license":{"type":"object","additionalProperties":{"type":"string"}},"publisher":{"type":"object","additionalProperties":{"type":"string"}},"disclosure":{"type":"string"},"provenance":{"type":"object","additionalProperties":{"type":"string"}},"dataDictionary":{"type":"object","additionalProperties":{"type":"string"}},"nodes":{"type":"array","items":{"$ref":"#/components/schemas/GraphNode"}},"edges":{"type":"array","items":{"$ref":"#/components/schemas/GraphEdge"}}},"additionalProperties":false}}}}
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "BTU Graph Public Energy Directory API",
+    "version": "3.0.0",
+    "description": "Read-only, unauthenticated REST API, open-data exports, and Streamable HTTP MCP server for BTU Graph, operated by Metiri Labs LLC.",
+    "contact": {
+      "email": "support@oilpriceapi.com"
+    },
+    "license": {
+      "name": "CC BY 4.0 (BTU Graph-authored metadata)",
+      "url": "https://btugraph.com/data/#license"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://btugraph.com"
+    }
+  ],
+  "externalDocs": {
+    "description": "Open data guide and citation policy",
+    "url": "https://btugraph.com/data/"
+  },
+  "x-mcp-server": "https://btugraph.com/mcp",
+  "x-page-content-negotiation": {
+    "requestHeader": "Accept: text/markdown",
+    "responseMediaType": "text/markdown; charset=utf-8",
+    "appliesTo": "Every canonical HTML page"
+  },
+  "paths": {
+    "/api/v1/companies": {
+      "get": {
+        "operationId": "searchCompanies",
+        "summary": "Search and filter public energy company profiles",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Full-text search query"
+          },
+          {
+            "name": "domain",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Exact registrable domain lookup (e.g. exxonmobil.com)"
+          },
+          {
+            "name": "sector",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Sector ID or slug"
+          },
+          {
+            "name": "capability",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Capability ID"
+          },
+          {
+            "name": "region",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Region slug"
+          },
+          {
+            "name": "port",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Marine bunker port slug (e.g. houston, singapore, miami)"
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "US state slug (e.g. texas, california, florida)"
+          },
+          {
+            "name": "tech",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Verified tech-stack slug (e.g. python, microsoft-excel, sql)"
+          },
+          {
+            "name": "stage",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Value-chain stage (Upstream, Midstream, Downstream, Power, Cross-system)"
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Company type"
+          },
+          {
+            "name": "market",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Energy market (e.g. LNG, Crude oil, Power, Carbon)"
+          },
+          {
+            "name": "hiring",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            },
+            "description": "If true, return only companies with active hiring signals"
+          },
+          {
+            "name": "indexable",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            },
+            "description": "If true, return core energy indexable profiles only"
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json",
+                "csv"
+              ],
+              "default": "json"
+            },
+            "description": "Response format (json or csv attachment)"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 25
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Paginated list of company summaries"
+          }
+        }
+      }
+    },
+    "/api/v1/companies/{slug}": {
+      "get": {
+        "operationId": "getCompanyProfile",
+        "summary": "Retrieve a complete sourced company profile with evidence ledger and related peers",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Full company profile"
+          },
+          "404": {
+            "description": "Company not found"
+          }
+        }
+      }
+    },
+    "/api/v1/sectors": {
+      "get": {
+        "operationId": "listSectors",
+        "summary": "List energy sectors with live profile counts",
+        "responses": {
+          "200": {
+            "description": "Sector list"
+          }
+        }
+      }
+    },
+    "/api/v1/capabilities": {
+      "get": {
+        "operationId": "listCapabilities",
+        "summary": "List energy capabilities with live profile counts",
+        "responses": {
+          "200": {
+            "description": "Capability list"
+          }
+        }
+      }
+    },
+    "/api/v1/regions": {
+      "get": {
+        "operationId": "listRegions",
+        "summary": "List operating regions with live profile counts",
+        "responses": {
+          "200": {
+            "description": "Region list"
+          }
+        }
+      }
+    },
+    "/api/v1/ports": {
+      "get": {
+        "operationId": "listPorts",
+        "summary": "List global marine bunker port hubs with verified supplier counts",
+        "responses": {
+          "200": {
+            "description": "Port hub list"
+          }
+        }
+      }
+    },
+    "/api/v1/states": {
+      "get": {
+        "operationId": "listStates",
+        "summary": "List US state wholesale fuel & diesel distributor hubs",
+        "responses": {
+          "200": {
+            "description": "US state hub list"
+          }
+        }
+      }
+    },
+    "/api/v1/tech": {
+      "get": {
+        "operationId": "listTechnologies",
+        "summary": "List verified energy technology stacks with company counts",
+        "responses": {
+          "200": {
+            "description": "Technology list"
+          }
+        }
+      }
+    },
+    "/api/v1/hiring": {
+      "get": {
+        "operationId": "listHiringCompanies",
+        "summary": "List energy and commodity companies actively hiring with 30-day velocity",
+        "responses": {
+          "200": {
+            "description": "Hiring signal list"
+          }
+        }
+      }
+    },
+    "/api/v1/stats": {
+      "get": {
+        "operationId": "getDirectoryStats",
+        "summary": "Directory totals and edition metadata",
+        "responses": {
+          "200": {
+            "description": "Directory statistics"
+          }
+        }
+      }
+    },
+    "/api/v1/benchmarks": {
+      "get": {
+        "operationId": "getLiveBenchmarks",
+        "summary": "Live source-timestamped energy benchmarks refreshed every 6 hours from Oil Price API",
+        "responses": {
+          "200": {
+            "description": "Live benchmarks"
+          }
+        }
+      }
+    },
+    "/api/v1/assets": {
+      "get": {
+        "operationId": "searchEnergyAssets",
+        "summary": "Query primary federal U.S. energy infrastructure assets (EIA-820 refineries, EIA LNG terminals, EIA-860M/NRC nuclear plants) linked to EPA FRS/GHGRP and BTU Graph company slugs",
+        "parameters": [
+          {
+            "name": "asset_class",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "refinery",
+                "lng_terminal",
+                "nuclear_plant",
+                "all"
+              ]
+            }
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "padd",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "company",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json",
+                "csv"
+              ],
+              "default": "json"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 500,
+              "default": 200
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Paginated federal energy infrastructure assets"
+          }
+        }
+      }
+    },
+    "/mcp": {
+      "post": {
+        "operationId": "mcpJsonRpc",
+        "summary": "Streamable HTTP Model Context Protocol (JSON-RPC 2.0) endpoint",
+        "responses": {
+          "200": {
+            "description": "MCP JSON-RPC response"
+          }
+        }
+      }
+    },
+    "/graph.json": {
+      "get": {
+        "operationId": "getEnergyCompanyGraph",
+        "summary": "Download the typed public directory graph",
+        "responses": {
+          "200": {
+            "description": "Full JSON graph"
+          }
+        }
+      }
+    },
+    "/companies.csv": {
+      "get": {
+        "operationId": "downloadCompaniesCsv",
+        "summary": "Download normalized company rows as UTF-8 CSV",
+        "responses": {
+          "200": {
+            "description": "CSV export"
+          }
+        }
+      }
+    },
+    "/llms.txt": {
+      "get": {
+        "operationId": "getLlmsTxt",
+        "summary": "Concise agent directory guide and per-sector Markdown links",
+        "responses": {
+          "200": {
+            "description": "Plain text guide"
+          }
+        }
+      }
+    }
+  }
+}

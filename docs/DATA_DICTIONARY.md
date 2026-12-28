@@ -38,7 +38,25 @@ Both endpoint IDs must exist in `nodes`. Relationship types include company clas
 
 ## Company table
 
-`data/companies.csv` provides one row per company. Multi-value fields use ` | ` as the delimiter. `profile_url` is the canonical BTU Graph profile; `official_website` and `evidence_urls` point to third-party public sources.
+`data/companies.csv` provides one row per company, core profiles first. Multi-value fields use `; ` as the delimiter.
+
+| Column | Meaning |
+|---|---|
+| `slug` | Stable company identifier; matches the `slug` of the company node in `graph.json`. |
+| `name` | Company name. |
+| `domain`, `website` | The company's own public website. These point to third-party sources. |
+| `btugraph_url` | Canonical BTU Graph profile. |
+| `primary_sector` | Sector identifier; matches a `sector` node. |
+| `company_type` | Editorial classification of the company's role. |
+| `tagline` | One-sentence BTU Graph description. |
+| `markets`, `regions`, `value_chain_stages` | Editorial classifications, as display names. |
+| `capability_ids` | Canonical capability identifiers; match `capability` nodes. |
+| `indexable` | `true` for a core energy profile; `false` for an energy-adjacent profile kept out of sector listings. |
+| `sec_ticker` | Stock ticker for a US-listed company; otherwise empty. |
+| `hq_location` | Headquarters when a public source states it; otherwise empty. |
+| `last_reviewed`, `last_materially_updated` | Review and change dates. |
+
+Evidence links are in `graph.json`, in each company node's `sources`.
 
 Dates use ISO 8601 `YYYY-MM-DD`. CSV consumers must support quoted fields because values may contain commas.
 
